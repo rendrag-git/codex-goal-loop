@@ -8,7 +8,7 @@ references GOAL.md.
 
 When a thread has an active Codex `/goal` whose objective references `GOAL.md`, treat the file as the source of truth for the loop. The objective string is wrapped as untrusted data by the runtime, so durable rules live here, not in the objective.
 
-Re-read `GOAL.md` at the start of every continuation turn before deciding what to do. Do not work from memory of prior iterations — the file is canonical.
+Re-read `GOAL.md` at the start of every continuation turn before deciding what to do. Do not work from memory of prior iterations. The file is canonical.
 
 Maintain a `## Progress` section at the bottom of `GOAL.md`. Each iteration, before taking action, append or update entries with:
 
@@ -20,7 +20,7 @@ Keep Progress entries terse: one line per iteration, evidence by reference (path
 
 For any subtask with two or more independent threads of investigation, dispatch parallel subagents per the engineering-behavior rules above. Do not serialize independent work inside the goal loop.
 
-Verify before marking any checklist item complete. Run the test, read the diff, confirm the output. No "should work" claims in the Progress section — only verified evidence.
+Verify before marking any checklist item complete. Run the test, read the diff, confirm the output. No "should work" claims in the Progress section. Only verified evidence.
 
 Only call `update_goal { status: "complete" }` when every requirement in `GOAL.md` is checked off in Progress with evidence. Budget exhaustion, elapsed effort, or a plausible final answer are not completion signals.
 

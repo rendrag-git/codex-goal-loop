@@ -1,6 +1,6 @@
 # Goal
 
-<!-- One sentence stating the actual product or outcome you want built. Not a task list, not a feature list — the thing that has to exist when the loop is done. -->
+<!-- One sentence stating the actual product or outcome you want built. Not a task list, not a feature list. The thing that has to exist when the loop is done. -->
 
 <!-- Optional second paragraph: what this is *not*. Helpful for steering away from common collapse modes (e.g. "this is not a folder cleanup", "this is not just a script"). -->
 
@@ -30,7 +30,7 @@ Each capability has an `Acceptance` checklist. Items are marked complete only wh
 <!-- Add as many capabilities as the goal actually requires. Each one should be:
      - independently verifiable (don't conflate two capabilities into one)
      - product-level, not implementation-level (the loop will figure out the implementation)
-     - bounded — if you can't write 3-5 concrete acceptance items, the capability is too vague
+     - bounded. if you can't write 3-5 concrete acceptance items, the capability is too vague
 -->
 
 ## Build Principles
@@ -56,13 +56,13 @@ Each capability has an `Acceptance` checklist. Items are marked complete only wh
 
 Maintained by the active goal loop. Update before taking action on each continuation turn. Every entry must include verified evidence: `file:line` references, artifact paths, command output, test-user run notes, or screenshots. "Should work" claims are not evidence.
 
-Keep entries terse — one line each, evidence by reference. Verbose transcripts compound the per-turn re-read cost.
+Keep entries terse. One line each, evidence by reference. Verbose transcripts compound the per-turn re-read cost.
 
 ### Completed
 
 <!-- One line per completed Acceptance item or sub-deliverable.
 Format:
-- <date> — <Required Capability N Acceptance item, verbatim>. evidence: <artifact path or file:line> (<key result>).
+- <date>, <Required Capability N Acceptance item, verbatim>. evidence: <artifact path or file:line> (<key result>).
 -->
 
 _(none yet)_
@@ -73,7 +73,7 @@ _(none yet)_
 The Bridge note must name the Required Capability Acceptance item this work feeds, and the step at which output crosses into product state.
 Example:
 - Bridge: this <work> feeds Required Capability N Acceptance item `<acceptance text>`; output enters <product> state at <step>, not while artifacts remain in <local location>.
-- <date> — <current activity> — next: <concrete next action>.
+- <date>, <current activity>. next: <concrete next action>.
 -->
 
 _(none yet)_
@@ -95,7 +95,7 @@ Append-only. One entry per continuation turn.
 Format:
 
 ```
-- YYYY-MM-DD HH:MM — <one-line summary of what this iteration did> — next: <concrete next action>
+- YYYY-MM-DD HH:MM, <one-line summary of what this iteration did>. next: <concrete next action>
 ```
 
 _(none yet)_
