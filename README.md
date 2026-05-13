@@ -12,7 +12,7 @@ The continuation prompt has a strong completion-audit guard, so the loop will no
 
 2. Nothing keeps the loop pointed at the right deliverable. Whatever produced evidence last iteration is what gets refined next. You can spend hours polishing a local Python script while the actual product work sits.
 
-This repo is a documented pattern for fixing both. It contains two templates you copy into your own project, plus a small Codex skill if you want guided install or repair.
+This repo is a documented pattern for fixing both. It contains two templates you copy into your own project, plus a small Codex skill if you want help writing the goal, setting up the loop, adding optional local state, or repairing drift.
 
 ## The pattern
 
@@ -22,10 +22,10 @@ Three things go into your project repo:
 
 **2. A structured `GOAL.md` at the repo root.** The loop reads it at the start of every continuation turn. It contains the goal statement, target outcome, required capabilities (each with an acceptance checklist), build principles, and a Progress section. See [`templates/GOAL.md`](templates/GOAL.md).
 
-**3. A short `/goal` invocation that points at `GOAL.md` instead of stuffing the spec into the objective.** Recommended:
+**3. A short `/goal` invocation that points at `GOAL.md` instead of stuffing the spec into the objective.** The skill should help write `GOAL.md` first, then produce a short command that does not conflict with the repo docs. Recommended:
 
 ```
-/goal Pursue the work in GOAL.md per the Goal-Loop Conventions in AGENTS.md. Re-read GOAL.md at the start of every iteration and update its Progress section before acting. Tick a Required Capabilities Acceptance box only when verified evidence (file:line, command output, or test-user run) is recorded in Progress. Mark the goal complete only when every Acceptance item is checked with evidence.
+/goal Pursue the current goal in GOAL.md under the Goal-Loop Conventions in AGENTS.md. Re-read GOAL.md before each iteration, keep its state concise, verify before checking acceptance items, and call update_goal complete only when every acceptance item is proven with evidence.
 ```
 
 The pieces that make the pattern work:
@@ -38,6 +38,19 @@ The pieces that make the pattern work:
 
 - **Pivot triggers.** After completing a local sub-task, the next iteration's recorded next action must either advance a different Acceptance item or write the explicit blocker preventing that pivot. No stacking further refinements on the same local branch without recording why.
 
+- **Optional local state.** Users without Linear can use `.goal-loop/state.sqlite` as a machine-readable local ledger for IDs, statuses, blockers, and evidence. `GOAL.md` remains canonical if the DB disagrees. Keep `.goal-loop/` gitignored in the target project.
+
+## Writing the goal
+
+The skill's first job is often to help write the goal before `/goal` is set.
+
+The right flow:
+
+1. Inspect `README.md`, `AGENTS.md`, existing `GOAL.md`, `PROJECT.md`, `STATUS.md`, and obvious plan docs.
+2. Draft or refine `GOAL.md` around the actual end state, non-goals, source-of-truth files, acceptance criteria, blockers, and verification commands.
+3. Check that the short `/goal` command does not add requirements that conflict with those docs.
+4. Give the user the command only after the goal file is coherent enough to run.
+
 ## Setting a token budget
 
 The `/goal` TUI does not surface `token_budget`. It always passes `None` to the underlying call. To cap the loop, send a regular message instead of using the slash command:
@@ -46,7 +59,19 @@ The `/goal` TUI does not surface `token_budget`. It always passes `None` to the 
 Use the create_goal tool. objective: "<the same text as above>". token_budget: 2000000.
 ```
 
-The `create_goal` tool accepts a budget. When the budget is reached, status flips to `budget_limited`, a different template is injected, and Codex wraps up the turn cleanly with a summary.
+The `create_goal` tool accepts a budget. It fails if the thread already has an active goal, so use a fresh thread or clear/pause/reset the existing goal first. When the budget is reached, status flips to `budget_limited`, a different template is injected, and Codex wraps up the turn cleanly with a summary.
+
+## Optional SQLite state
+
+This repo includes a small helper for users who want a local machine-readable state ledger without Linear:
+
+```
+python3 scripts/goal_loop.py init-db --db .goal-loop/state.sqlite
+python3 scripts/goal_loop.py import-md --goal GOAL.md --db .goal-loop/state.sqlite
+python3 scripts/goal_loop.py audit --goal GOAL.md --db .goal-loop/state.sqlite
+```
+
+The DB is optional. It mirrors IDs and statuses from `GOAL.md`, reports mismatches, and never rewrites the goal file.
 
 ## Other Codex behavior worth knowing
 
@@ -67,7 +92,7 @@ If you have a goal loop that is already drifting, the same templates apply, but 
 
 ## Optional skill
 
-There is a `SKILL.md` in this repo. If you install it as a Codex skill, Codex will run the install (read your existing files, append the section to `AGENTS.md`, scaffold or upgrade `GOAL.md`, tell you what to type for `/goal`) and the repair-mode diagnosis (read your drifting `GOAL.md`, identify which of the symptoms above are present, prescribe targeted fixes).
+There is a `SKILL.md` in this repo. If you install it as a Codex skill, Codex will help write the goal, append the section to `AGENTS.md`, scaffold or upgrade `GOAL.md`, tell you what to type for `/goal`, optionally initialize local SQLite state, and diagnose drift.
 
 The skill is a convenience. Copying the templates by hand does the same first-time setup. Where the skill earns its slot is the repair pass on a loop that has already been running.
 
@@ -87,6 +112,7 @@ Restart Codex once installation completes.
 
 - [`templates/AGENTS-goal-loop.md`](templates/AGENTS-goal-loop.md)
 - [`templates/GOAL.md`](templates/GOAL.md)
+- [`templates/goal-state.schema.sql`](templates/goal-state.schema.sql)
 
 You can use these directly without installing the skill.
 

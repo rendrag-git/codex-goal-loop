@@ -10,22 +10,22 @@
 
 ## Required Capabilities
 
-Each capability has an `Acceptance` checklist. Items are marked complete only when verified evidence is recorded in the Progress section below (`file:line`, command output, artifact path, screenshot, or test-user run).
+Each capability has a stable local ID and an `Acceptance` checklist. Items are marked complete only when verified evidence is recorded in the Progress section below (`file:line`, command output, artifact path, screenshot, or test-user run).
 
-1. **<Capability name>**
+1. **CAP-1: <Capability name>**
    <One-paragraph description of the capability and what it covers.>
 
    Acceptance:
-   - [ ] <concrete deliverable, verifiable from the outside>
-   - [ ] <concrete deliverable>
-   - [ ] <concrete deliverable>
+   - [ ] CAP-1.1 <concrete deliverable, verifiable from the outside>
+   - [ ] CAP-1.2 <concrete deliverable>
+   - [ ] CAP-1.3 <concrete deliverable>
 
-2. **<Capability name>**
+2. **CAP-2: <Capability name>**
    <Description>
 
    Acceptance:
-   - [ ] <deliverable>
-   - [ ] <deliverable>
+   - [ ] CAP-2.1 <deliverable>
+   - [ ] CAP-2.2 <deliverable>
 
 <!-- Add as many capabilities as the goal actually requires. Each one should be:
      - independently verifiable (don't conflate two capabilities into one)
@@ -52,6 +52,13 @@ Each capability has an `Acceptance` checklist. Items are marked complete only wh
 - `AGENTS.md`
 - <other canonical docs>
 
+## Optional Local State
+
+<!-- If using SQLite, keep it local and gitignored. GOAL.md is canonical if this state disagrees. -->
+
+- Optional state DB: `.goal-loop/state.sqlite`
+- Local state mirror command, if the helper is available locally: `python3 scripts/goal_loop.py import-md --goal GOAL.md --db .goal-loop/state.sqlite`
+
 ## Progress
 
 Maintained by the active goal loop. Update before taking action on each continuation turn. Every entry must include verified evidence: `file:line` references, artifact paths, command output, test-user run notes, or screenshots. "Should work" claims are not evidence.
@@ -62,7 +69,7 @@ Keep entries terse. One line each, evidence by reference. Verbose transcripts co
 
 <!-- One line per completed Acceptance item or sub-deliverable.
 Format:
-- <date>, <Required Capability N Acceptance item, verbatim>. evidence: <artifact path or file:line> (<key result>).
+- <date>, <Acceptance ID and text, verbatim>. evidence: <artifact path or file:line> (<key result>).
 -->
 
 _(none yet)_
@@ -72,7 +79,7 @@ _(none yet)_
 <!-- The current work item AND its Bridge note.
 The Bridge note must name the Required Capability Acceptance item this work feeds, and the step at which output crosses into product state.
 Example:
-- Bridge: this <work> feeds Required Capability N Acceptance item `<acceptance text>`; output enters <product> state at <step>, not while artifacts remain in <local location>.
+- Bridge: this <work> feeds CAP-1.1 `<acceptance text>`; output enters <product> state at <step>, not while artifacts remain in <local location>.
 - <date>, <current activity>. next: <concrete next action>.
 -->
 
